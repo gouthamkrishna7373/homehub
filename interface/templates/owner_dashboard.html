@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Owner Dashboard — HomeHub{% endblock %}
+{% block content %}
+<main class="page-wrap">
+  <h1 class="page-title">Welcome, {{ name }}</h1>
+  <div class="page-toolbar"><p>Build decisions, shortlist and inquiries.</p><a class="button button-primary" href="{{ url_for('products') }}">Browse products</a></div>
+  {% if comparisons %}
+  <div class="data-grid">
+    {% for comparison in comparisons %}
+    <article class="data-card">
+      <h3>{{ comparison.product_name }}</h3>
+      <p>{{ comparison.company_name }}</p>
+      <strong>₹{{ "%.2f"|format(comparison.price) }}</strong>
+      <span>Rating: {{ "%.2f"|format(comparison.quality_rating) }}/5</span>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state"><strong>No data available yet</strong><p>Your saved comparisons will appear here.</p></div>
+  {% endif %}
+</main>
+{% endblock %}

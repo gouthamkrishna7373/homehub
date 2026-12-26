@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Products — HomeHub{% endblock %}
+{% block content %}
+<main class="page-wrap">
+  <h1 class="page-title">Explore products</h1>
+  {% if search %}<p>Results for “{{ search }}”</p>{% endif %}
+  {% if category %}<p>Category: {{ category|replace('-', ' ')|title }}</p>{% endif %}
+  <div class="category-grid">
+    {% for slug, name, image in categories %}
+    <a class="category-card" href="{{ url_for('products', category=slug) }}"><img src="{{ image }}" alt="{{ name }}"><span>{{ name }}</span></a>
+    {% endfor %}
+  </div>
+  {% if products %}
+  <div class="data-grid data-grid-spaced">
+    {% for product in products %}
+    <article class="data-card">
+      <h3>{{ product.product_name }}</h3>
+      <p>{{ product.company_name }}</p>
+      <p>{{ product.description or "No description available." }}</p>
+      <strong>₹{{ "%.2f"|format(product.price) }}</strong>
+      <span>Rating: {{ "%.2f"|format(product.quality_rating) }}/5</span>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state" style="margin-top:28px"><strong>No data available yet</strong><p>Published products will appear here.</p></div>
+  {% endif %}
+</main>
+{% endblock %}

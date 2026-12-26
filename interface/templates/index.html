@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block content %}
+<main>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-head">
+        <span class="eyebrow">The home marketplace</span>
+        <h1>Furniture, décor and appliances for a home that feels like you.</h1>
+        <p class="hero-copy">HomeHub connects house owners with vetted companies selling furniture, décor, appliances and home electronics. Browse, compare makers and enquire directly.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="{{ url_for('products') }}">Browse products <span>→</span></a>
+          <a class="button button-secondary" href="{{ url_for('register') }}">List your company</a>
+        </div>
+        <form class="hero-search" action="{{ url_for('products') }}" method="get">
+          <input name="search" type="search" placeholder="Search products, brands or companies" aria-label="Search products">
+          <button class="button button-primary" type="submit">Search</button>
+        </form>
+        <p class="hero-meta">{{ product_count }} products from {{ company_count }} companies · options for every budget</p>
+      </div>
+      <div class="hero-gallery">
+        {% for slug, name, image in categories[:3] %}
+        <div class="hero-photo">
+          <figure class="hero-photo-frame"><img src="{{ image }}" alt="{{ name }}"></figure>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works">
+    <div class="section-heading">
+      <div>
+        <p class="kicker">Browse by material</p>
+        <h2>Popular categories</h2>
+        <p class="section-copy">Explore the categories available in HomeHub.</p>
+      </div>
+      <a class="section-link" href="{{ url_for('products') }}">All categories →</a>
+    </div>
+    <div class="category-grid">
+      {% for slug, name, image in categories %}
+      <a class="category-card" href="{{ url_for('products', category=slug) }}"><img src="{{ image }}" alt="{{ name }}" loading="lazy"><span>{{ name }}</span></a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <p class="kicker">Featured this week</p>
+        <h2>Products worth comparing</h2>
+        <p class="section-copy">Listings appear only when they exist in the database.</p>
+      </div>
+      <a class="section-link" href="{{ url_for('products') }}">Browse all products →</a>
+    </div>
+    {% if featured_products %}
+    <div class="data-grid">
+      {% for product in featured_products %}
+      <article class="data-card">
+        <h3>{{ product.product_name }}</h3>
+        <p>{{ product.company_name }}</p>
+        <strong>₹{{ "%.2f"|format(product.price) }}</strong>
+        <span>Rating: {{ "%.2f"|format(product.quality_rating) }}/5</span>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state"><strong>No data available yet</strong><p>Products published by company owners will appear here.</p></div>
+    {% endif %}
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <p class="kicker">The directory</p>
+        <h2>Trusted companies</h2>
+        <p class="section-copy">Company profiles appear only when they exist in the database.</p>
+      </div>
+      <a class="section-link" href="{{ url_for('companies') }}">All companies →</a>
+    </div>
+    {% if featured_companies %}
+    <div class="data-grid">
+      {% for company in featured_companies %}
+      <article class="data-card">
+        <h3>{{ company.company_name }}</h3>
+        <p>{{ company.description or "No description available." }}</p>
+        {% if company.phone %}<span>{{ company.phone }}</span>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state"><strong>No data available yet</strong><p>Company profiles will appear after registration.</p></div>
+    {% endif %}
+  </section>
+
+  <section class="section why-section" id="for-companies">
+    <p class="kicker">Why HomeHub</p>
+    <h2>Built for the decisions that make a house feel like home.</h2>
+    <div class="feature-grid">
+      {% set features = [
+        ("Compare products", "Line up options from different companies and see price and rating together."),
+        ("Find suitable prices", "Filter products by the categories you need."),
+        ("Check quality", "Quality ratings are shown on every published listing."),
+        ("Compare details", "Description, price and company information stay together."),
+        ("Discover companies", "Company profiles and contact details appear from real registrations."),
+        ("Contact suppliers", "Use the company details shown on each profile."),
+        ("Make better decisions", "Compare published records without synthetic recommendations.")
+      ] %}
+      {% for title, copy in features %}
+      <article class="feature-card"><span class="feature-number">{{ "%02d"|format(loop.index) }}</span><h3>{{ title }}</h3><p>{{ copy }}</p></article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div>
+      <p class="kicker">For manufacturers &amp; dealers</p>
+      <h2>List your products where homeowners are already comparing.</h2>
+      <p>Post your catalogue and let homeowners compare published records.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="button button-primary" href="{{ url_for('register') }}">Register your company →</a>
+      <a class="section-link" href="{{ url_for('login') }}">Owner sign in</a>
+    </div>
+  </section>
+</main>
+{% endblock %}

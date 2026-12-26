@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Companies — HomeHub{% endblock %}
+{% block content %}
+<main class="page-wrap">
+  <h1 class="page-title">Trusted companies</h1>
+  {% if companies %}
+  <div class="data-grid">
+    {% for company in companies %}
+    <article class="data-card">
+      <h3>{{ company.company_name }}</h3>
+      <p>{{ company.description or "No description available." }}</p>
+      {% if company.phone %}<span>Phone: {{ company.phone }}</span>{% endif %}
+      {% if company.address %}<span>Address: {{ company.address }}</span>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state"><strong>No data available yet</strong><p>Company profiles will appear after registration.</p></div>
+  {% endif %}
+</main>
+{% endblock %}

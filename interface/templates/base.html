@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}HomeHub — Build Your Dream Home{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="HomeHub home">
+        <span class="brand-mark">H</span>
+        <span class="brand-name">HomeHub</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="{{ url_for('products') }}">Browse products</a>
+        <a href="{{ url_for('index') }}#how-it-works">How it works</a>
+        <a href="{{ url_for('index') }}#for-companies">For companies</a>
+      </nav>
+      <div class="header-account">
+        {% if current_user %}
+          {% if current_user_is_admin %}
+          <a href="{{ url_for('admin_dashboard') }}">Admin dashboard</a>
+          {% else %}
+          <a href="{{ url_for(current_dashboard) }}">Dashboard</a>
+          {% endif %}
+          <a class="account-primary" href="{{ url_for('logout') }}">Sign out</a>
+        {% else %}
+          <a href="{{ url_for('login') }}">Login</a>
+          <a class="account-primary" href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+      </div>
+      <button class="menu-button" type="button" aria-label="Open menu" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="{{ url_for('products') }}">Explore products</a>
+    <a href="{{ url_for('companies') }}">Companies</a>
+    <a href="{{ url_for('compare') }}">Compare products</a>
+    {% if current_user %}
+      {% if current_user_is_admin %}
+      <a href="{{ url_for('admin_dashboard') }}">Admin dashboard</a>
+      <a href="{{ url_for('admin_users') }}">User management</a>
+      {% else %}
+      <a href="{{ url_for(current_dashboard) }}">Dashboard</a>
+      {% endif %}
+      <a href="{{ url_for('logout') }}">Sign out</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('register') }}">Register</a>
+    {% endif %}
+  </nav>
+
+  {% block content %}{% endblock %}
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="{{ url_for('index') }}">
+          <span class="brand-mark">H</span><span class="brand-name">HomeHub</span>
+        </a>
+        <p>Helping people choose the right products and trusted companies for building their dream home.</p>
+      </div>
+      <div>
+        <h4>Marketplace</h4>
+        <a href="{{ url_for('products') }}">Explore products</a>
+        <a href="{{ url_for('companies') }}">Companies</a>
+        <a href="{{ url_for('compare') }}">Compare products</a>
+      </div>
+      <div>
+        <h4>For companies</h4>
+        <a href="{{ url_for('register') }}">List your company</a>
+        <a href="{{ url_for(current_dashboard) }}">Owner dashboard</a>
+      </div>
+      <div>
+        <h4>Account</h4>
+        <a href="{{ url_for('login') }}">Sign in</a>
+        <a href="{{ url_for('register') }}">Create account</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 HomeHub · Construction marketplace</span>
+      <span>Price · Warranty · Lifetime · Compared</span>
+    </div>
+  </footer>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

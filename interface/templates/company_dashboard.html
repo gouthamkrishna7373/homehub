@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Company Dashboard — HomeHub{% endblock %}
+{% block content %}
+<main class="page-wrap">
+  <h1 class="page-title">Welcome, {{ name }}</h1>
+  <div class="page-toolbar"><p>{{ company.company_name }} · Manage your published catalogue.</p></div>
+  {% for message in get_flashed_messages() %}<div class="flash">{{ message }}</div>{% endfor %}
+  <form class="form-card" method="post" enctype="multipart/form-data">
+    <h2>Publish a product</h2>
+    <div class="form-grid">
+      <div class="form-field"><label for="product_name">Product name</label><input id="product_name" name="product_name" required></div>
+      <div class="form-field"><label for="category">Category</label><select id="category" name="category" required><option value="">Select category</option>{% for slug, name, image in categories %}<option value="{{ slug }}">{{ name }}</option>{% endfor %}</select></div>
+      <div class="form-field"><label for="price">Price</label><input id="price" name="price" type="number" min="0" step="0.01" required></div>
+      <div class="form-field"><label for="quality_rating">Quality rating</label><input id="quality_rating" name="quality_rating" type="number" min="0" max="5" step="0.01" value="0" required></div>
+      <div class="form-field form-field-wide"><label for="description">Description</label><textarea id="description" name="description" rows="4"></textarea></div>
+      <div class="form-field">
+        <label for="product_image_file">Product image</label>
+        <label class="gallery-picker" for="product_image_file">
+          <span>Choose image from gallery</span>
+          <small id="product_image_file_name">No image selected</small>
+        </label>
+        <input class="gallery-picker-input" id="product_image_file" name="product_image_file" type="file" accept="image/*">
+      </div>
+      <div class="form-field">
+        <label for="product_video_file">Product video</label>
+        <label class="gallery-picker" for="product_video_file">
+          <span>Choose video from gallery</span>
+          <small id="product_video_file_name">No video selected</small>
+        </label>
+        <input class="gallery-picker-input" id="product_video_file" name="product_video_file" type="file" accept="video/*">
+      </div>
+    </div>
+    <button class="button button-primary" type="submit">Publish product</button>
+  </form>
+  <h2 class="section-title">Published products</h2>
+  {% if products %}
+  <div class="data-grid">
+    {% for product in products %}
+    <article class="data-card">
+      <h3>{{ product.product_name }}</h3>
+      <p>{{ product.description or "No description available." }}</p>
+      <strong>₹{{ "%.2f"|format(product.price) }}</strong>
+      <span>Rating: {{ "%.2f"|format(product.quality_rating) }}/5</span>
+      <span>Category: {{ product.category|replace('-', ' ')|title }}</span>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state"><strong>No data available yet</strong><p>Publish your first product with the form above.</p></div>
+  {% endif %}
+</main>
+{% endblock %}

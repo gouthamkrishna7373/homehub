@@ -1,0 +1,11 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@300;400;500;600;700&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: Inter, sans-serif; background: #fffaf6; }
+button, a { transition: all .2s ease; }
+.card { @apply rounded-2xl border border-slate-200 bg-white shadow-sm; }
+.field { @apply w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-orange focus:ring-2 focus:ring-orange/20; }
+.section-title { @apply font-display text-3xl font-medium text-navy md:text-4xl; }

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — HomeHub{% endblock %}
+{% block content %}
+<main class="page-wrap">
+  <h1 class="page-title">Administrator dashboard</h1>
+  <div class="stat-grid">
+    <article class="stat-card"><span>Users</span><strong>{{ counts.users }}</strong></article>
+    <article class="stat-card"><span>Companies</span><strong>{{ counts.companies }}</strong></article>
+    <article class="stat-card"><span>Products</span><strong>{{ counts.products }}</strong></article>
+    <article class="stat-card"><span>Comparisons</span><strong>{{ counts.comparisons }}</strong></article>
+  </div>
+  <div class="page-toolbar">
+    <h2>Recent users</h2>
+    <a class="button button-primary" href="{{ url_for('admin_users') }}">Manage users</a>
+  </div>
+  {% if recent_users %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Name</th><th>Email</th><th>Registered</th><th>Status</th><th>Role</th></tr></thead>
+      <tbody>
+      {% for user in recent_users %}
+      <tr><td>{{ user.name }}</td><td>{{ user.email }}</td><td>{{ user.created_at }}</td><td>{{ user.account_status }}</td><td>{{ user.role }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state"><strong>No data available yet</strong><p>Registered users will appear here.</p></div>
+  {% endif %}
+</main>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Compare — HomeHub{% endblock %}
+{% block content %}
+<main class="page-wrap">
+  <h1 class="page-title">Compare products</h1>
+  {% if comparisons %}
+  <div class="data-grid">
+    {% for comparison in comparisons %}
+    <article class="data-card">
+      <h3>{{ comparison.product_name }}</h3>
+      <p>{{ comparison.company_name }}</p>
+      <strong>₹{{ "%.2f"|format(comparison.price) }}</strong>
+      <span>Rating: {{ "%.2f"|format(comparison.quality_rating) }}/5</span>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state"><strong>No data available yet</strong><p>No comparisons have been saved for this account.</p></div>
+  {% endif %}
+</main>
+{% endblock %}

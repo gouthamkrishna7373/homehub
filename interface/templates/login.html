@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Login — HomeHub{% endblock %}
+{% block content %}
+<main class="auth-wrap">
+  <form class="auth-card" method="post">
+    <h1>Sign in</h1>
+    {% for message in get_flashed_messages() %}<div class="flash">{{ message }}</div>{% endfor %}
+    <div class="form-field"><label for="identifier">Email address or phone number</label><input id="identifier" name="identifier" required></div>
+    <div class="form-field"><label for="password">Password</label><input id="password" name="password" type="password" required></div>
+    <button class="button button-primary" type="submit">Login</button>
+    <p class="auth-link"><a href="{{ url_for('forgot_password') }}">Forgot your password?</a></p>
+  </form>
+</main>
+{% endblock %}

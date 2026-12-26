@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Verify OTP — HomeHub{% endblock %}
+{% block content %}
+<main class="auth-wrap">
+  <form class="auth-card" method="post">
+    <h1>Verify OTP</h1>
+    {% for message in get_flashed_messages() %}<div class="flash">{{ message }}</div>{% endfor %}
+    <p>Enter the 6-digit OTP sent to your email. It expires in 10 minutes.</p>
+    <div class="form-field"><label for="otp">OTP</label><input id="otp" name="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></div>
+    <button class="button button-primary" type="submit">Verify OTP</button>
+    <p class="auth-link"><a href="{{ url_for('forgot_password') }}">Request a new OTP</a></p>
+  </form>
+</main>
+{% endblock %}

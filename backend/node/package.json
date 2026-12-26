@@ -1,0 +1,30 @@
+{
+  "name": "humehub-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "server": "node server.js",
+    "client": "npm --prefix ../../frontend run dev",
+    "dev": "concurrently -n server,client -c cyan,orange \"npm run server\" \"npm run client\"",
+    "build": "npm --prefix ../../frontend run build",
+    "start": "node server.js",
+    "install:all": "npm install && npm --prefix ../../frontend install"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.1",
+    "multer": "^2.0.5",
+    "mysql2": "^3.15.3",
+    "node-windows": "^1.0.0-beta.8"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
